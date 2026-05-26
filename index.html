@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>粘粘好运 - 开运地毯匹配 Demo</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro-panel" aria-labelledby="page-title">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">粘粘好运</span>
+        </div>
+        <h1 id="page-title">测出你的专属开运地毯</h1>
+        <p class="intro-copy">用你的运势目标、空间位置和审美偏好，生成一组可购买、可定制的地毯图案方向。</p>
+        <div class="source-note">
+          Demo 纹理参考公开传统纹样方向，正式商品图案需由设计师复核版权、工艺和品牌一致性。
+        </div>
+      </section>
+
+      <section class="quiz-panel" aria-label="地毯匹配测算">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="stepLabel">1 / 6</span>
+            <span id="stepTitle">选择想提升的运势</span>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <span id="progressFill"></span>
+          </div>
+        </div>
+
+        <form id="fortuneForm" class="fortune-form">
+          <fieldset class="step is-active" data-step="0">
+            <legend>你现在最想提升哪方面？</legend>
+            <div class="option-grid">
+              <label><input type="radio" name="goal" value="wealth" checked><span>财运增长</span></label>
+              <label><input type="radio" name="goal" value="career"><span>事业贵人</span></label>
+              <label><input type="radio" name="goal" value="love"><span>桃花人缘</span></label>
+              <label><input type="radio" name="goal" value="sleep"><span>安睡疗愈</span></label>
+              <label><input type="radio" name="goal" value="home"><span>镇宅守护</span></label>
+              <label><input type="radio" name="goal" value="balance"><span>综合好运</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="1">
+            <legend>地毯准备放在哪里？</legend>
+            <div class="option-grid">
+              <label><input type="radio" name="room" value="entry" checked><span>玄关</span></label>
+              <label><input type="radio" name="room" value="living"><span>客厅</span></label>
+              <label><input type="radio" name="room" value="bedroom"><span>卧室</span></label>
+              <label><input type="radio" name="room" value="study"><span>书房</span></label>
+              <label><input type="radio" name="room" value="office"><span>办公室</span></label>
+              <label><input type="radio" name="room" value="studio"><span>工作室</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2">
+            <legend>你更喜欢哪种视觉气质？</legend>
+            <div class="option-grid">
+              <label><input type="radio" name="style" value="minimal" checked><span>低调极简</span></label>
+              <label><input type="radio" name="style" value="oriental"><span>东方雅致</span></label>
+              <label><input type="radio" name="style" value="luxury"><span>轻奢高级</span></label>
+              <label><input type="radio" name="style" value="cute"><span>柔和可爱</span></label>
+              <label><input type="radio" name="style" value="mystic"><span>神秘仪式感</span></label>
+              <label><input type="radio" name="style" value="bold"><span>强能量显眼</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3">
+            <legend>房间现在的主色调？</legend>
+            <div class="option-grid">
+              <label><input type="radio" name="baseTone" value="light" checked><span>浅色</span></label>
+              <label><input type="radio" name="baseTone" value="wood"><span>木色</span></label>
+              <label><input type="radio" name="baseTone" value="gray"><span>灰黑</span></label>
+              <label><input type="radio" name="baseTone" value="warm"><span>暖色</span></label>
+              <label><input type="radio" name="baseTone" value="colorful"><span>彩色</span></label>
+              <label><input type="radio" name="baseTone" value="unknown"><span>还没确定</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="4">
+            <legend>你的预算和尺寸倾向？</legend>
+            <div class="field-row">
+              <label>
+                预算
+                <select name="budget">
+                  <option value="starter">入门款</option>
+                  <option value="standard" selected>标准款</option>
+                  <option value="custom">定制款</option>
+                </select>
+              </label>
+              <label>
+                尺寸
+                <select name="size">
+                  <option value="small">小尺寸</option>
+                  <option value="medium" selected>中尺寸</option>
+                  <option value="large">大尺寸</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="5">
+            <legend>最后补充一点个人信息</legend>
+            <div class="field-row">
+              <label>
+                生日
+                <input type="date" name="birthday" value="1996-08-18">
+              </label>
+              <label>
+                近期状态
+                <select name="mood">
+                  <option value="steady">想稳一点</option>
+                  <option value="breakthrough" selected>想突破</option>
+                  <option value="soft">想被滋养</option>
+                  <option value="protect">想有安全感</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" id="prevButton" class="ghost-button">上一步</button>
+            <button type="button" id="nextButton" class="primary-button">下一步</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="resultPanel" class="result-panel" aria-live="polite">
+        <div class="result-header">
+          <div>
+            <span class="eyebrow">你的匹配结果</span>
+            <h2 id="resultTitle">聚财守门型</h2>
+          </div>
+          <div class="score-card">
+            <span id="scoreValue">88</span>
+            <small>好运适配</small>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <article>
+            <h3>好运画像</h3>
+            <p id="profileText"></p>
+          </article>
+          <article>
+            <h3>地毯策略</h3>
+            <p id="strategyText"></p>
+          </article>
+          <article>
+            <h3>摆放建议</h3>
+            <p id="placementText"></p>
+          </article>
+        </div>
+
+        <div class="pattern-section">
+          <div class="section-heading">
+            <h3>生成的 3 个图案方向</h3>
+            <p>先用规则纹理占位，后续设计师可按这些方向深化成正式图稿。</p>
+          </div>
+          <div id="patternGrid" class="pattern-grid"></div>
+        </div>
+
+        <div class="product-section">
+          <div class="section-heading">
+            <h3>推荐购买方案</h3>
+            <p>同一个结果给出本命款、稳妥款和进阶定制款，便于转化和加购。</p>
+          </div>
+          <div id="productGrid" class="product-grid"></div>
+        </div>
+
+        <button type="button" id="restartButton" class="ghost-button wide-button">重新测一次</button>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
