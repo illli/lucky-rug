@@ -9,9 +9,11 @@
 - 已启动局域网分享服务：`http://192.168.50.115:5188/`。
 - 已准备 GitHub Pages 工作流，目标仓库为 `illli/lucky-rug`。
 - HTTPS 和 SSH 本地 git 推送均缺少可用凭据，改用 GitHub 连接器写入空仓库。
+- GitHub 连接器写入 `illli/lucky-rug` 返回 403：`Resource not accessible by integration`，需要补充仓库写权限或本机 GitHub 登录凭据。
 
 ### 下一步
 
+- 授权 Codex GitHub App 写入 `illli/lucky-rug`，或在本机配置 `gh auth login` / GitHub SSH key 后重新推送。
 - 推送到 GitHub 后检查 Pages 部署状态。
 - 把真实地毯 SKU 接入推荐卡片。
 - 让设计师基于当前 3 个图案方向完善正式视觉稿。
