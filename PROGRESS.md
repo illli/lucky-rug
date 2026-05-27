@@ -12,10 +12,11 @@
 - GitHub 连接器写入 `illli/lucky-rug` 返回 403：`Resource not accessible by integration`，需要补充仓库写权限或本机 GitHub 登录凭据。
 - 已通过 GitHub CLI 登录并推送 `main` 到 `illli/lucky-rug`。
 - 第一次 Pages 工作流失败，原因是仓库尚未启用 Pages；已调整工作流允许自动启用 Pages。
+- 已用 `gh api` 启用 GitHub Pages，构建类型为 `workflow`。
+- 已手动触发 Pages 工作流并成功部署，公网地址为 `https://illli.github.io/lucky-rug/`。
 
 ### 下一步
 
-- 推送到 GitHub 后检查 Pages 部署状态。
 - 把真实地毯 SKU 接入推荐卡片。
 - 让设计师基于当前 3 个图案方向完善正式视觉稿。
 
