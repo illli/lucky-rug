@@ -21,6 +21,7 @@
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100svh;
   color: var(--ink);
   background:
     linear-gradient(135deg, rgba(184, 138, 53, 0.13), transparent 32%),
@@ -37,6 +38,7 @@ select {
 .app-shell {
   width: min(1180px, calc(100% - 32px));
   min-height: 100vh;
+  min-height: 100svh;
   margin: 0 auto;
   padding: 32px 0 44px;
   display: grid;
@@ -531,23 +533,121 @@ h2 {
 }
 
 @media (max-width: 680px) {
+  body {
+    background:
+      linear-gradient(160deg, rgba(184, 138, 53, 0.12), transparent 30%),
+      var(--paper);
+  }
+
   .app-shell {
-    width: min(100% - 20px, 1180px);
-    padding: 10px 0 24px;
+    width: 100%;
+    gap: 10px;
+    padding: 0 0 18px;
   }
 
   .intro-panel,
   .quiz-panel,
   .result-panel {
-    padding: 20px;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+  }
+
+  .intro-panel {
+    min-height: 38svh;
+    padding: 18px 18px 22px;
+  }
+
+  .intro-panel::after {
+    inset: auto -90px -150px -10px;
+    height: 280px;
+    opacity: 0.7;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
   }
 
   h1 {
-    font-size: 42px;
+    max-width: 7em;
+    margin: 28px 0 12px;
+    font-size: 40px;
+    line-height: 1.02;
+  }
+
+  .intro-copy {
+    max-width: 24em;
+    margin-bottom: 0;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .source-note {
+    margin-top: 18px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .quiz-panel,
+  .result-panel {
+    padding: 18px;
+  }
+
+  .progress-wrap {
+    margin-bottom: 18px;
+  }
+
+  .progress-meta {
+    font-size: 12px;
   }
 
   legend {
+    margin-bottom: 16px;
     font-size: 24px;
+  }
+
+  .fortune-form {
+    min-height: auto;
+  }
+
+  .option-grid {
+    gap: 10px;
+  }
+
+  .option-grid label,
+  .option-grid span {
+    min-height: 56px;
+  }
+
+  .option-grid span {
+    padding: 13px 14px;
+  }
+
+  .field-row select,
+  .field-row input {
+    min-height: 50px;
+  }
+
+  .form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 18px -18px -18px;
+    padding: 12px 18px 14px;
+    background: rgba(251, 248, 242, 0.96);
+    border-top: 1px solid rgba(222, 212, 200, 0.8);
+    backdrop-filter: blur(12px);
+  }
+
+  .primary-button,
+  .ghost-button {
+    min-height: 52px;
+  }
+
+  .ghost-button {
+    flex: 0 0 96px;
   }
 
   .option-grid,
@@ -564,8 +664,86 @@ h2 {
     flex-direction: column;
   }
 
+  .result-header {
+    position: relative;
+    padding-right: 92px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
   .score-card {
+    position: absolute;
+    top: 0;
+    right: 0;
     width: 86px;
     height: 86px;
+  }
+
+  .insight-grid {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .insight-grid article,
+  .product-card {
+    padding: 15px;
+  }
+
+  .section-heading {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .section-heading p {
+    max-width: none;
+    font-size: 13px;
+  }
+
+  .pattern-grid,
+  .product-grid {
+    gap: 12px;
+  }
+
+  .rug-preview {
+    height: 58vw;
+    min-height: 190px;
+    max-height: 260px;
+  }
+
+  .pattern-body {
+    padding: 14px;
+  }
+
+  .wide-button {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 380px) {
+  h1 {
+    font-size: 36px;
+  }
+
+  legend {
+    font-size: 22px;
+  }
+
+  .result-header {
+    padding-right: 78px;
+  }
+
+  .score-card {
+    width: 72px;
+    height: 72px;
+  }
+
+  .score-card span {
+    font-size: 26px;
+  }
+
+  .score-card small {
+    font-size: 11px;
   }
 }
